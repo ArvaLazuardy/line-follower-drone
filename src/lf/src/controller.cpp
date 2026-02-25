@@ -18,7 +18,6 @@ class OffboardControl : public rclcpp::Node
 public:
 	OffboardControl() : Node("offboard_control")
 	{
-
 		offboard_control_mode_publisher_ = this->create_publisher<OffboardControlMode>("/fmu/in/offboard_control_mode", 10);
 		trajectory_setpoint_publisher_ = this->create_publisher<TrajectorySetpoint>("/fmu/in/trajectory_setpoint", 10);
 		vehicle_command_publisher_ = this->create_publisher<VehicleCommand>("/fmu/in/vehicle_command", 10);
@@ -33,7 +32,6 @@ private:
         scale=line->data;
         //kurang tahu, tunggu gilchrist
     }
-
     void timer_callback(){
         publish_offboard_control_mode();
         px4_msgs::msg::TrajectorySetpoint msg{};
@@ -45,7 +43,7 @@ private:
             this->publish_vehicle_command(VehicleCommand::VEHICLE_CMD_DO_SET_MODE,1,6);
             this->arm();
         }
-		if (offboard_setpoint_counter_ < 11) {
+		if (offboard_setpoint_counter_ < 11){
 			offboard_setpoint_counter_++;
 		}
     }
