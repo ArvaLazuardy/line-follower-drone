@@ -35,8 +35,9 @@ private:
     void timer_callback(){
         publish_offboard_control_mode();
         px4_msgs::msg::TrajectorySetpoint msg{};
-        msg.position = {0.5f, scale, -5.0f};
-        msg.yaw = 0.0f;
+        msg.position={NAN,NAN,-0.5f};
+        msg.velocity = {0.2f, 0.0f, 0.0f};
+        msg.yawspeed = scale*acos(-1)/2.0f*0.5f;
         msg.timestamp = this->get_clock()->now().nanoseconds() / 1000;
         trajectory_setpoint_publisher_->publish(msg);
         if(offboard_setpoint_counter_==10){
@@ -64,8 +65,8 @@ private:
     void publish_offboard_control_mode()
     {
         OffboardControlMode msg{};
-        msg.position = true;
-        msg.velocity = false;
+        msg.position = false;
+        msg.velocity = true;
         msg.acceleration = false;
         msg.attitude = false;
         msg.body_rate = false;
